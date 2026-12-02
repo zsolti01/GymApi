@@ -42,7 +42,7 @@ namespace GymApi.Controllers
         {
             try
             {
-                var member = await _context.Members.FindAsync(dto.MemberId);
+                var member = await _context.Members .Include(m => m.Lessons) .FirstOrDefaultAsync(m => m.Id == dto.MemberId);
                 var lesson = await _context.Lessons.FindAsync(dto.LessonId);
                 if (member == null || lesson == null) { return StatusCode(404, new { message = "Sikertelen törlés. Hibás azonosító.", result = (object?)null }); }
                 var exists = await _context.Members.Where(m => m.Id == dto.MemberId).SelectMany(m => m.Lessons).AnyAsync(l => l.Id == dto.LessonId);
