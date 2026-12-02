@@ -76,5 +76,49 @@ namespace GymApi.Controllers
                 return BadRequest(exception.Message);
             }
         }
+
+        [HttpPut("/lessons/update")]
+        public async Task<IActionResult> Update([FromQuery] Guid id, UpdateLessonDto updateLessonDto)
+        {
+            try
+            {
+                var lesson = await _context.Lessons.FirstOrDefaultAsync(l => l.Id == id);
+                if (lesson is not null)
+                {
+                    lesson.Name = updateLessonDto.Name;
+                    lesson.Trainer = updateLessonDto.Trainer;
+                    lesson.DurationMinutes = updateLessonDto.DurationMinutes;
+                    lesson.Level = updateLessonDto.Level;
+                    _context.Lessons.Update(lesson);
+                    await _context.SaveChangesAsync();
+                    return StatusCode(200, new { message = "Sikeres frissítés", result = lesson });
+                }
+                return StatusCode(404, new { message = "Sikertelen frissítés", result = lesson });
+            }
+            catch (Exception exception)
+            {
+                return BadRequest(exception.Message);
+            }
+        }
+
+        [HttpDelete("/lessons/deleteLesson")]
+        public async Task<IActionResult> DeleteLesson([FromQuery] Guid id)
+        {
+            try
+            {
+                var lesson = await _context.Lessons.FindAsync(id);
+                if (lesson is not null)
+                {
+                    _context.Lessons.Remove(lesson);
+                    await _context.SaveChangesAsync();
+                    return StatusCode(200, new { message = "Sikeres törlés", result = lesson });
+                }
+                return StatusCode(404, new { message = "Sikertelen törlés", result = lesson });
+            }
+            catch (Exception exception)
+            {
+                return BadRequest(exception.Message);
+            }
+        }
     }
 }
