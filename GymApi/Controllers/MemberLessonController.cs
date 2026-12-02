@@ -33,7 +33,11 @@ namespace GymApi.Controllers
             }
             catch (Exception exception)
             {
-                return BadRequest(exception.Message);
+                return StatusCode(400, new
+                {
+                    message = "Sikertelen művelet: " + exception.Message,
+                    result = (object?)null
+                });
             }
         }
 
@@ -53,7 +57,11 @@ namespace GymApi.Controllers
             }
             catch (Exception exception)
             {
-                return BadRequest(exception.Message);
+                return StatusCode(400, new
+                {
+                    message = "Sikertelen művelet: " + exception.Message,
+                    result = (object?)null
+                });
             }
         }
 
@@ -67,7 +75,11 @@ namespace GymApi.Controllers
             }
             catch (Exception exception)
             {
-                return BadRequest(exception.Message);
+                return StatusCode(400, new
+                {
+                    message = "Sikertelen művelet: " + exception.Message,
+                    result = (object?)null
+                });
             }
         }
 
@@ -82,7 +94,11 @@ namespace GymApi.Controllers
             }
             catch (Exception exception)
             {
-                return BadRequest(exception.Message);
+                return StatusCode(400, new
+                {
+                    message = "Sikertelen művelet: " + exception.Message,
+                    result = (object?)null
+                });
             }
         }
     }
