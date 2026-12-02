@@ -1,6 +1,8 @@
 ﻿using GymApi.Models;
+using GymApi.Models.DTOs;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using System.Resources;
 
 namespace GymApi.Controllers
 {
@@ -16,6 +18,32 @@ namespace GymApi.Controllers
         }
 
         [HttpPost("/lessons/newLesson")]
-        public async Task<object> 
+        public async Task<object> NewLesson([FromBody] NewLessonDto newLessonDto)
+        {
+            try
+            {
+                var lesson = new Lesson
+                {
+                    Id = Guid.NewGuid(),
+                    Name = newLessonDto.Name,
+                    Trainer = newLessonDto.Trainer,
+                    DurationMinutes = newLessonDto.DurationMinutes,
+                    Level = newLessonDto.Level,
+                    RegTime = DateTime.Now
+                };
+
+                if (lesson is not null)
+                {
+                    await _context.Lessons.AddAsync(lesson);
+                    await _context.SaveChangesAsync();
+                    return StatusCode(201, new { message = "Sikeres felvétel!", result = lesson });
+                }
+                return StatusCode(400, new { message = "Sikertelen felvétel!", result = lesson });
+            }
+            catch (Exception exception)
+            {
+                return BadRequest(exception.Message);
+            }
+        }
     }
 }
