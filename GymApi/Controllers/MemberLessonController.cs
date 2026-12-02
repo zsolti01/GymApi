@@ -70,5 +70,20 @@ namespace GymApi.Controllers
                 return BadRequest(exception.Message);
             }
         }
+
+        [HttpGet("/memberlesson/memberAndLessons")]
+        public async Task<IActionResult> MemberAndLessons(Guid id)
+        {
+            try
+            {
+                var member = await _context.Members.Include(m => m.Lessons).FirstOrDefaultAsync(m => m.Id == id);
+                if (member == null) { return StatusCode(404, new { message = "Sikertelen lekérdezés, a tag nem található", result = (object?)null }); }
+                return StatusCode(200, new { message = "Sikeres lekérdezés", result = member });
+            }
+            catch (Exception exception)
+            {
+                return BadRequest(exception.Message);
+            }
+        }
     }
 }
