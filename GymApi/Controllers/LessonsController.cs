@@ -2,6 +2,7 @@
 using GymApi.Models.DTOs;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Resources;
 
 namespace GymApi.Controllers
@@ -39,6 +40,21 @@ namespace GymApi.Controllers
                     return StatusCode(201, new { message = "Sikeres felvétel!", result = lesson });
                 }
                 return StatusCode(400, new { message = "Sikertelen felvétel!", result = lesson });
+            }
+            catch (Exception exception)
+            {
+                return BadRequest(exception.Message);
+            }
+        }
+
+        [HttpGet("/lessons/allLesson")]
+        public async Task<IActionResult> GetAllLesson()
+        {
+            try
+            {
+                var lesson = await _context.Lessons.ToListAsync();
+                if (lesson is not null) return StatusCode(200, new { message = "Sikeres lekérdezés", result = lesson });
+                else return StatusCode(404, new { message = "Sikertelen lekérdezés", result = lesson });
             }
             catch (Exception exception)
             {
