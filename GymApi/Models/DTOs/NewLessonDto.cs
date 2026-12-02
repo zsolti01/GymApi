@@ -9,5 +9,6 @@
         public int DurationMinutes { get; set; }
 
         public int Level { get; set; }
+        public Guid MemberId { get; set; }
     }
 }
