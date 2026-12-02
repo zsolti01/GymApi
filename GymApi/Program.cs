@@ -1,3 +1,6 @@
+using GymApi.Models;
+using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
 
 namespace GymApi
 {
@@ -9,6 +12,8 @@ namespace GymApi
 
             // Add services to the container.
 
+            builder.Services.AddDbContext<GymdbContext>(options => options.UseMySQL(builder.Configuration.GetConnectionString("Mysql")!));
+
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
@@ -19,6 +24,7 @@ namespace GymApi
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+                app.MapScalarApiReference();
             }
 
             app.UseHttpsRedirection();
