@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace GymApi.Models;
 
@@ -17,5 +18,6 @@ public partial class Member
 
     public DateTime? RegTime { get; set; }
 
+    [JsonIgnore]
     public virtual ICollection<Lesson> Lessons { get; set; } = new List<Lesson>();
 }
