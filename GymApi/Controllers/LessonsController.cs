@@ -61,5 +61,20 @@ namespace GymApi.Controllers
                 return BadRequest(exception.Message);
             }
         }
+
+        [HttpGet("/lessons/byId")]
+        public async Task<IActionResult> GetById([FromQuery] Guid Id)
+        {
+            try
+            {
+                var lesson = await _context.Lessons.SingleOrDefaultAsync(l => l.Id == Id);
+                if (lesson != null) return StatusCode(200, new { message = "Sikeres lekérdezés", result = lesson });
+                else return StatusCode(404, new { message = "Sikertelen lekérdezés", result = lesson });
+            }
+            catch (Exception exception)
+            {
+                return BadRequest(exception.Message);
+            }
+        }
     }
 }
