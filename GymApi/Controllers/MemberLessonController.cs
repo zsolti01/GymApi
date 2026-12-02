@@ -56,5 +56,19 @@ namespace GymApi.Controllers
                 return BadRequest(exception.Message);
             }
         }
+
+        [HttpGet("/memberlesson/allMembersAllLessons")]
+        public async Task<IActionResult> AllMembersAllLessons()
+        {
+            try
+            {
+                var members = await _context.Members.Include(m => m.Lessons).ToListAsync();
+                return StatusCode(200, new { message = "Sikeres lekérdezés", result = members });
+            }
+            catch (Exception exception)
+            {
+                return BadRequest(exception.Message);
+            }
+        }
     }
 }
